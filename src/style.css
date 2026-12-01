@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./lib/base.css";
 
 @theme {
   --color-cobalt: #2340c4;
@@ -9,3 +10,27 @@
   --font-display: "Yeseva One", Georgia, serif;
   --font-sans: "Rubik", system-ui, sans-serif;
 }
+
+:root { --focus: var(--color-crema); --cursor: #fbf7f1; --cursor-active: #e3ae6e; --cursor-label: #2a1a12; }
+
+@layer base {
+  body { @apply bg-milk text-espresso font-sans antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; }
+}
+
+[data-header] { color: var(--color-milk); }
+[data-header].is-scrolled, .page-solid [data-header] { color: var(--color-espresso); background: rgb(251 247 241 / .88); backdrop-filter: blur(14px); }
+.menu-open [data-header] { color: var(--color-milk); background: transparent; backdrop-filter: none; }
+
+.wordmark { font-family: var(--font-display); font-size: 30vw; line-height: .8; letter-spacing: -.03em; }
+@media (min-width: 1024px) { .wordmark { font-size: min(27vw, 26rem); } }
+
+.pill { @apply inline-flex items-center gap-1.5 rounded-full border-2 border-espresso/12 bg-white px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-colors; }
+.peer:checked + .pill { @apply border-cobalt bg-cobalt text-milk; }
+.peer:focus-visible + .pill { outline: 2px solid var(--color-crema); outline-offset: 2px; }
+fieldset:disabled .pill { cursor: not-allowed; }
+
+[role="tab"][aria-selected="true"], .chip[aria-pressed="true"] { @apply border-cobalt bg-cobalt text-milk; }
+.chip { @apply rounded-full border-2 border-espresso/12 px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors; }
+.leader { flex: 1; border-bottom: 2px dotted rgb(42 26 18 / .25); transform: translateY(-0.3em); min-width: 1.5rem; }
+.is-today { @apply font-semibold text-crema; }
