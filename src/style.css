@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cobalt: #2340c4;
+  --color-milk: #fbf7f1;
+  --color-crema: #e3ae6e;
+  --color-espresso: #2a1a12;
+  --color-foam: #dfe5fb;
+  --font-display: "Yeseva One", Georgia, serif;
+  --font-sans: "Rubik", system-ui, sans-serif;
+}
