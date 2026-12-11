@@ -1,37 +1,41 @@
-# Pinka · coffee shop website
+# Pinka
 
-Two-page website for a fictional specialty coffee shop on Podil, Kyiv. Built mobile first as a portfolio piece for small-business sites.
+One-page website concept for a coffee shop in Kyiv (Podil). Ukrainian copy, built mobile first.
 
 **Live:** https://andriiafanasiev.github.io/pinka-coffee/
 
-## Pages
+## How it is built
 
-- **Home** (`index.html`): hero, drink builder, beans of the week, photo strip, hours and location
-- **Menu** (`menu.html`): full menu with sticky section navigation and a bean subscription form
+The page follows the [taste-skill](https://github.com/leonxlnx/taste-skill) design system (MIT): every section is exactly one or two screens tall, every block sits on one 12-column grid with equal edges, and motion is limited to three layers:
 
-## Highlights
+1. the hero enters once on load,
+2. one scroll moment: photo-chapters (beans, pastry and the room, one photograph at a time),
+3. hover and press feedback on every link, button and linked photo.
 
-- Drink builder: choose a drink, size, milk and extras, watch the SVG cup fill layer by layer, get a pickup number
-- Taste radar for every coffee, drawn in SVG from the bean profile
-- "Open now" badge calculated in Kyiv time, today's row highlighted in the schedule
-- Cup that turns as you scroll, marquee strips, subscription price calculator
-- Smooth scrolling (Lenis), heading reveals (GSAP + SplitText), `prefers-reduced-motion` respected
+Nothing fades in on scroll, there is no smooth-scroll library and no parallax. With reduced motion the page is static.
+
+Sections: a visit block, the menu with prices and a detail strip, the closing screen on the brand colour.
 
 ## Stack
 
-Vite (multi-page), Tailwind CSS v4, GSAP, Lenis, vanilla JS modules. Fonts: Yeseva One and Rubik. Photos: Unsplash.
+Plain HTML and CSS with the kit's own scripts, no build step. The files in `assets/` are the taste-skill kit, copied unchanged; `page.css` holds the few rules specific to this page. Type: Nunito from Google Fonts. Photos: Unsplash.
 
-Menu, drinks and opening hours live in `src/data.js`.
+```
+index.html     the page
+page.css       page-specific rules
+assets/        taste-skill kit (system, motion, layout, moments)
+favicon.svg
+```
 
 ## Run locally
 
 ```bash
-npm install
-npm run dev
+python3 -m http.server 8000
+# open http://localhost:8000
 ```
 
-`npm run build` outputs a static site to `dist/`. Every push to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml`.
+Deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Notes
 
-The coffee shop, address and prices are made up. Orders are not sent anywhere. Content is in Ukrainian.
+This is a concept: prices and opening hours are placeholders marked with `data-assumed` in the markup, the booking form sends to a `.example` address, and the photographs stand in for the client's own.

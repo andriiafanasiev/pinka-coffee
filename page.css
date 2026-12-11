@@ -1,0 +1,22 @@
+/* page CSS: only what the kit leaves to the page */
+.head-row { margin-bottom: 56px; align-items: start; }
+.head-row h2, .head-row p { margin: 0; }
+.menu-group .t-label { margin: 0 0 var(--s-3); color: var(--ink); }
+#menu .strip { margin-top: var(--s-7); }
+#visit .pl-photo { --pl-r: 1; }
+@media (min-width: 1024px) and (max-width: 1279px) { #visit .pl-photo { --pl-r: .8; } }
+@media (max-width: 1023px) { #visit .pl-photo { margin-top: var(--s-6); } }
+.credits > summary::after { content: "Джерела"; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  #menu .grid > .menu-group.span-4 { grid-column: auto / span 4; }
+  #menu .strip > .span-3 { grid-column: auto / span 3; }
+}
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) {
+  #menu .strip > .span-3 { grid-column: auto / span 6; }
+}
+@media (max-width: 639px) {
+  #menu .strip > .span-3 { grid-column: auto / span 6; }
+  #menu .strip { margin-top: var(--s-6); }
+  .head-row { margin-bottom: var(--s-6); }
+}
+.close__word { line-height: 1; padding-top: .04em; }
