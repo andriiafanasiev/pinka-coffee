@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pink: #ffc4d4;
+  --color-hot: #ff4f8b;
+  --color-choco: #2b1712;
+  --color-milk: #fff7f3;
+  --color-lime: #dcf26b;
+  --font-display: "Dela Gothic One", Impact, sans-serif;
+  --font-sans: "Rubik", system-ui, sans-serif;
+  --spacing-18: 4.5rem;
+}
+
+@import "./lib/base.css";
+
+:root { --focus: var(--color-hot); }
+
+@layer components {
+  .btn { @apply inline-flex items-center gap-2 rounded-full px-7 py-4 text-[15px] font-medium transition-[background-color,color,transform] duration-300 active:scale-[.97]; }
+  .btn-choco { @apply bg-choco text-milk hover:bg-hot; }
+  .btn-white { @apply bg-white text-choco hover:bg-choco hover:text-milk; }
+  .pill-link { @apply rounded-full px-4 py-2 transition-colors hover:bg-pink; }
+  .lang { @apply inline-flex rounded-full bg-white/70 p-1 text-xs font-semibold; }
+  .lang button { @apply rounded-full px-3 py-1.5 opacity-60 transition; }
+  .lang button[aria-pressed="true"] { @apply bg-choco text-milk opacity-100; }
+  footer .lang, #beans .lang { @apply bg-milk/10; }
+  .link { @apply underline decoration-current/30 underline-offset-4 transition hover:decoration-current; }
+  .pill { @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-choco/12 bg-white px-4 py-2.5 text-sm font-medium transition hover:border-choco/40; }
+  .peer:checked + .pill { @apply border-choco bg-choco text-milk; }
+  .peer:focus-visible + .pill { @apply outline-2 outline-offset-2 outline-hot; }
+  .tab { @apply flex shrink-0 items-center justify-between gap-4 rounded-full border-2 border-choco/12 px-5 py-3 text-left font-medium transition lg:rounded-[22px] lg:px-6 lg:py-5 lg:text-xl; }
+  .tab[aria-selected="true"] { @apply border-choco bg-choco text-milk; }
+}
+
+[data-header].is-scrolled > div { background: rgb(255 247 243 / 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 0 0 24px 24px; }
+
+.menu-item { @apply grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 border-b-2 border-dashed border-choco/12 py-5; }
+.menu-item .m-name { @apply text-xl font-semibold; }
+.menu-item .m-price { @apply font-display text-xl; }
+
+.bean { @apply grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto] items-center gap-5 rounded-[28px] bg-milk/6 p-5 transition-colors duration-500; }
+.bean:hover { background: color-mix(in srgb, var(--c) 22%, transparent); }
+.bean .b-dot { @apply grid size-16 place-items-center rounded-full; background: var(--c); }
+
+.sticker { animation: wobble 5s ease-in-out infinite; }
+@keyframes wobble { 50% { transform: rotate(4deg) scale(1.04); } }
+
+.hero-in { opacity: 1; }
+.js:not(.reduced) .hero-in { opacity: 0; transform: translateY(24px); }
+
+.hours-row.is-today { background: var(--color-pink); font-weight: 600; }
+main { overflow-x: clip; }
+.bean .b-price { grid-column: 2; }
+@media (min-width: 640px) { .bean .b-price { grid-column: auto; } }
