@@ -42,4 +42,5 @@ export const uk = {
   'footer.lang': 'Мова',
   'footer.demo': 'Демо-сайт. Pinka вигадана кавʼярня, фото з Unsplash.',
   'footer.by': 'Дизайн і розробка:',
+  'footer.name': 'Андрій Левченко',
 };
